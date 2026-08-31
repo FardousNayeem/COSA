@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+# Test-only winget shim, used by tools/Test-Cosa.ps1 to exercise the process
+# runner and output parsers on a non-Windows machine.
+#
+# NOTE: POSIX exit codes are 8-bit, so this shim CANNOT reproduce winget's
+# negative 32-bit error codes. Exit-code classification is covered by the
+# pure-function unit tests instead; this shim covers process plumbing:
+# concurrent pipe draining, timeouts, argument passing and table parsing.
+#
+# Env:
+#   COSA_MOCK_DIR    directory holding fixture files (required)
+#   COSA_MOCK_LOG    append received argv here, one invocation per line
+#   COSA_MOCK_FLOOD  1 = emit ~200 KB to stderr (pipe-buffer deadlock test)
+#   COSA_MOCK_HANG   1 = sleep forever (timeout test)
+#   COSA_MOCK_FAIL   1 = exit non-zero
+set -u
+FIX="${COSA_MOCK_DIR:-}"
+
+if [ -n "${COSA_MOCK_LOG:-}" ]; then printf '%s\n' "$*" >> "$COSA_MOCK_LOG"; fi
+if [ "${COSA_MOCK_HANG:-0}" = "1" ]; then sleep 3600; fi
+
+if [ "${COSA_MOCK_FLOOD:-0}" = "1" ]; then
+  # 200 KB on stderr, far past the 4 KB pipe buffer that deadlocked 0.3.x.
+  i=1
+  while [ "$i" -le 2500 ]; do
+    printf 'stderr flood %05d: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n' "$i" >&2
+    i=$((i+1))
+  done
+fi
+
+get_id() {
+  prev=""
+  for a in "$@"; do
+    if [ "$prev" = "--id" ]; then printf '%s' "$a"; return; fi
+    prev="$a"
+  done
+}
+
+cmd="${1:-}"
+case "$cmd" in
+  --version) echo "v1.11.400" ;;
+  list)
+    id="$(get_id "$@")"
+    if [ -n "$id" ]; then
+      short="$(printf '%s' "$id" | cut -c1-24)"
+      if grep -qF -- "$short" "$FIX/list.txt" 2>/dev/null; then exit 0; fi
+      echo "No installed package found matching input criteria."
+      exit 1
+    fi
+    cat "$FIX/list.txt"
+    ;;
+  upgrade)
+    id="$(get_id "$@")"
+    if [ -z "$id" ]; then cat "$FIX/upgrade.txt"; else
+      echo "Found package. Starting package upgrade..."
+      echo "Successfully installed"
+    fi
+    ;;
+  install)
+    id="$(get_id "$@")"
+    echo "Found $id"
+    echo "Downloading https://example.invalid/${id}.exe"
+    # 60 KB on stdout too, so both pipes are under pressure at once.
+    if [ "${COSA_MOCK_FLOOD:-0}" = "1" ]; then
+      i=1; while [ "$i" -le 800 ]; do printf 'stdout progress %05d ......................................\n' "$i"; i=$((i+1)); done
+    fi
+    echo "Successfully installed"
+    ;;
+  uninstall)
+    id="$(get_id "$@")"
+    short="$(printf '%s' "$id" | cut -c1-24)"
+    if [ -n "$id" ] && ! grep -qF -- "$short" "$FIX/list.txt" 2>/dev/null; then
+      echo "No installed package found matching input criteria."
+      exit 1
+    fi
+    echo "Successfully uninstalled"
+    ;;
+  show)
+    id="$(get_id "$@")"
+    case "$id" in
+      Bogus.*) echo "No package found matching input criteria."; exit 1 ;;
+      *) echo "Found $id" ;;
+    esac
+    ;;
+  *) echo "unhandled mock command: $cmd" >&2; exit 2 ;;
+esac
+
+if [ "${COSA_MOCK_FAIL:-0}" = "1" ]; then exit 1; fi
+exit 0

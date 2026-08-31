@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  test:
+    name: Tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run test suite (PowerShell 7)
+        shell: pwsh
+        run: pwsh -NoProfile -File tools/Test-Cosa.ps1
+
+      # The shipped app runs on Windows PowerShell 5.1, which has a different
+      # parser and no $IsWindows. Both must stay green.
+      - name: Run test suite (Windows PowerShell 5.1)
+        if: matrix.os == 'windows-latest'
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tools\Test-Cosa.ps1
+
+      - name: Verify catalog structure
+        shell: pwsh
+        run: pwsh -NoProfile -File tools/Verify-Catalog.ps1 -StructureOnly
+
+      - name: Build launcher
+        if: matrix.os == 'windows-latest'
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File .\build_launcher.ps1
+          if (!(Test-Path ".\COSA.exe")) { throw "COSA.exe was not produced." }
+
+      - name: Smoke test the real CLI
+        if: matrix.os == 'windows-latest'
+        shell: powershell
+        run: |
+          # winget exists on the GitHub Windows runner, so this exercises the
+          # real engine end to end without installing anything.
+          powershell -NoProfile -ExecutionPolicy Bypass -File .\cosa.ps1 -List -NoElevate
+          if ($LASTEXITCODE -ne 0) { throw "cosa.ps1 -List failed with $LASTEXITCODE" }
+
+  verify-catalog:
+    name: Verify winget ids resolve
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve every catalog id against the winget source
+        shell: pwsh
+        run: pwsh -NoProfile -File tools/Verify-Catalog.ps1

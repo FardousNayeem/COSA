@@ -1,0 +1,5 @@
+Name                           Id                            Version      Available    Source
+----------------------------------------------------------------------------------------------
+Mozilla Firefox                Mozilla.Firefox               142.0        143.0.1      winget
+LibreOffice                    TheDocumentFoundation.Libre…  25.2.5.2     25.8.0.3     winget
+2 upgrades available.

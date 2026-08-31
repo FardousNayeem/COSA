@@ -1,0 +1,11 @@
+   - 
+Name                           Id                            Version      Available    Source
+----------------------------------------------------------------------------------------------
+Mozilla Firefox                Mozilla.Firefox               142.0        143.0.1      winget
+VLC media player               VideoLAN.VLC                  3.0.21                    winget
+LibreOffice                    TheDocumentFoundation.Libre…  25.2.5.2     25.8.0.3     winget
+Eclipse Temurin JDK with Hot…  EclipseAdoptium.Temurin.17.…  17.0.13.11                winget
+7-Zip 24.09 (x64)              7zip.7zip                     24.09                     winget
+Git                            Git.Git                       2.47.1                    winget
+Some Vendor Tool               ARP\Machine\X64\{9A1B-XYZ}    1.0.0
+6 packages have version numbers that cannot be determined.

@@ -1,64 +1,138 @@
-[
-  { "id": 1, "name": "Mozilla Firefox", "wingetId": "Mozilla.Firefox", "category": "Browser", "recommended": false, "openSource": true },
-  { "id": 2, "name": "Brave Browser", "wingetId": "Brave.Brave", "category": "Browser", "recommended": false, "openSource": true },
-  { "id": 3, "name": "LibreWolf", "wingetId": "LibreWolf.LibreWolf", "category": "Browser", "recommended": false, "openSource": true },
+{
+  "schemaVersion": 2,
+  "updated": "2026-08-31",
+  "notes": "Mostly open source, with a few widely-used proprietary apps clearly marked (openSource:false / license:Proprietary). Run tools/Verify-Catalog.ps1 on Windows to confirm every wingetId still resolves.",
+  "bundles": [
+    {
+      "id": "basics",
+      "name": "Essentials",
+      "description": "The eight things almost every new Windows machine needs.",
+      "apps": [
+        "PeaZip.PeaZip",
+        "VideoLAN.VLC",
+        "Notepad++.Notepad++",
+        "DuongDieuPhap.ImageGlass",
+        "TheDocumentFoundation.LibreOffice",
+        "SumatraPDF.SumatraPDF",
+        "Mozilla.Firefox",
+        "voidtools.Everything"
+      ]
+    },
+    {
+      "id": "dev",
+      "name": "Development",
+      "description": "Editor, version control and the three most common runtimes.",
+      "apps": [
+        "VSCodium.VSCodium",
+        "Git.Git",
+        "GitHub.GitHubDesktop",
+        "Python.Python.3.12",
+        "OpenJS.NodeJS.LTS",
+        "EclipseAdoptium.Temurin.21.JDK",
+        "Microsoft.WindowsTerminal"
+      ]
+    },
+    {
+      "id": "media",
+      "name": "Creative",
+      "description": "Image, audio and video editing.",
+      "apps": [
+        "GIMP.GIMP",
+        "Inkscape.Inkscape",
+        "KDE.Krita",
+        "Audacity.Audacity",
+        "OBSProject.OBSStudio",
+        "KDE.Kdenlive",
+        "HandBrake.HandBrake"
+      ]
+    },
+    {
+      "id": "privacy",
+      "name": "Privacy & Security",
+      "description": "Password manager, encryption and a hardened browser.",
+      "apps": [
+        "KeePassXCTeam.KeePassXC",
+        "Bitwarden.Bitwarden",
+        "IDRIX.VeraCrypt",
+        "LibreWolf.LibreWolf",
+        "OpenWhisperSystems.Signal",
+        "Mozilla.Thunderbird"
+      ]
+    }
+  ],
+  "apps": [
+    { "id": 1,  "name": "Mozilla Firefox",        "wingetId": "Mozilla.Firefox",                   "category": "Browser",       "description": "Independent browser with strong privacy defaults.",       "license": "MPL-2.0",     "homepage": "https://www.mozilla.org/firefox/",   "recommended": true,  "openSource": true },
+    { "id": 2,  "name": "Brave Browser",          "wingetId": "Brave.Brave",                       "category": "Browser",       "description": "Chromium browser with a built-in ad and tracker blocker.", "license": "MPL-2.0",     "homepage": "https://brave.com/",                 "recommended": false, "openSource": true },
+    { "id": 3,  "name": "LibreWolf",              "wingetId": "LibreWolf.LibreWolf",               "category": "Browser",       "description": "Firefox fork with telemetry removed and privacy hardened.", "license": "MPL-2.0",   "homepage": "https://librewolf.net/",             "recommended": false, "openSource": true },
+    { "id": 4,  "name": "Google Chrome",          "wingetId": "Google.Chrome",                     "category": "Browser",       "description": "Google's browser. Proprietary build of Chromium.",        "license": "Proprietary", "homepage": "https://www.google.com/chrome/",     "recommended": false, "openSource": false },
 
-  { "id": 4, "name": "PeaZip", "wingetId": "PeaZip.PeaZip", "category": "Utilities", "recommended": true, "openSource": true },
-  { "id": 5, "name": "7-Zip", "wingetId": "7zip.7zip", "category": "Utilities", "recommended": false, "openSource": true },
-  { "id": 6, "name": "Everything Search", "wingetId": "voidtools.Everything", "category": "Utilities", "recommended": false, "openSource": true },
-  { "id": 7, "name": "ImageGlass", "wingetId": "DuongDieuPhap.ImageGlass", "category": "Graphics", "recommended": true, "openSource": true },
-  { "id": 8, "name": "ShareX", "wingetId": "ShareX.ShareX", "category": "Utilities", "recommended": false, "openSource": true },
-  { "id": 9, "name": "qBittorrent", "wingetId": "qBittorrent.qBittorrent", "category": "Network", "recommended": true, "openSource": true },
+    { "id": 10, "name": "PeaZip",                 "wingetId": "PeaZip.PeaZip",                     "category": "Utilities",     "description": "Archive manager handling zip, 7z, rar and tar.",          "license": "LGPL-3.0",    "homepage": "https://peazip.github.io/",          "recommended": true,  "openSource": true },
+    { "id": 11, "name": "7-Zip",                  "wingetId": "7zip.7zip",                         "category": "Utilities",     "description": "Fast, minimal archiver with a strong compression ratio.", "license": "LGPL-2.1",    "homepage": "https://www.7-zip.org/",             "recommended": false, "openSource": true },
+    { "id": 12, "name": "Everything Search",      "wingetId": "voidtools.Everything",              "category": "Utilities",     "description": "Instant filename search across every NTFS volume.",       "license": "Proprietary", "homepage": "https://www.voidtools.com/",         "recommended": true,  "openSource": false },
+    { "id": 13, "name": "ShareX",                 "wingetId": "ShareX.ShareX",                     "category": "Utilities",     "description": "Screenshot and screen recording tool with an upload pipeline.", "license": "GPL-3.0", "homepage": "https://getsharex.com/",             "recommended": false, "openSource": true },
+    { "id": 14, "name": "PowerToys",              "wingetId": "Microsoft.PowerToys",               "category": "Utilities",     "description": "Microsoft's window manager, launcher and file-rename utilities.", "license": "MIT",  "homepage": "https://github.com/microsoft/PowerToys", "recommended": true, "openSource": true },
+    { "id": 15, "name": "Notepad++",              "wingetId": "Notepad++.Notepad++",               "category": "Utilities",     "description": "Lightweight text editor with syntax highlighting.",       "license": "GPL-3.0",     "homepage": "https://notepad-plus-plus.org/",     "recommended": true,  "openSource": true },
+    { "id": 16, "name": "Windows Terminal",       "wingetId": "Microsoft.WindowsTerminal",         "category": "Utilities",     "description": "Tabbed terminal for PowerShell, CMD and WSL.",            "license": "MIT",         "homepage": "https://github.com/microsoft/terminal", "recommended": false, "openSource": true },
 
-  { "id": 10, "name": "Bitwarden", "wingetId": "Bitwarden.Bitwarden", "category": "Security", "recommended": false, "openSource": true },
-  { "id": 11, "name": "KeePassXC", "wingetId": "KeePassXCTeam.KeePassXC", "category": "Security", "recommended": false, "openSource": true },
-  { "id": 12, "name": "VeraCrypt", "wingetId": "IDRIX.VeraCrypt", "category": "Security", "recommended": false, "openSource": true },
+    { "id": 20, "name": "qBittorrent",            "wingetId": "qBittorrent.qBittorrent",           "category": "Network",       "description": "BitTorrent client with no ads and no bundled extras.",    "license": "GPL-2.0",     "homepage": "https://www.qbittorrent.org/",       "recommended": true,  "openSource": true },
+    { "id": 21, "name": "Wireshark",              "wingetId": "WiresharkFoundation.Wireshark",     "category": "Network",       "description": "Packet capture and protocol analysis.",                   "license": "GPL-2.0",     "homepage": "https://www.wireshark.org/",         "recommended": false, "openSource": true },
+    { "id": 22, "name": "WinSCP",                 "wingetId": "WinSCP.WinSCP",                     "category": "Network",       "description": "SFTP, FTP and SCP file transfer client.",                 "license": "GPL-3.0",     "homepage": "https://winscp.net/",                "recommended": false, "openSource": true },
+    { "id": 23, "name": "PuTTY",                  "wingetId": "PuTTY.PuTTY",                       "category": "Network",       "description": "SSH and telnet client, plus key management tools.",       "license": "MIT",         "homepage": "https://www.putty.org/",             "recommended": false, "openSource": true },
+    { "id": 24, "name": "Syncthing",              "wingetId": "Syncthing.Syncthing",               "category": "Network",       "description": "Continuous peer-to-peer file sync with no cloud server.", "license": "MPL-2.0",     "homepage": "https://syncthing.net/",             "recommended": false, "openSource": true },
 
-  { "id": 13, "name": "VLC media player", "wingetId": "VideoLAN.VLC", "category": "Media", "recommended": true, "openSource": true },
-  { "id": 14, "name": "MPV", "wingetId": "mpv.net", "category": "Media", "recommended": false, "openSource": true },
-  { "id": 15, "name": "Kodi", "wingetId": "XBMCFoundation.Kodi", "category": "Media", "recommended": false, "openSource": true },
-  { "id": 16, "name": "Spotify (OSS client)", "wingetId": "Spotify.Spotify", "category": "Media", "recommended": false, "openSource": false },
+    { "id": 30, "name": "Bitwarden",              "wingetId": "Bitwarden.Bitwarden",               "category": "Security",      "description": "Password manager with encrypted cross-device sync.",      "license": "GPL-3.0",     "homepage": "https://bitwarden.com/",             "recommended": true,  "openSource": true },
+    { "id": 31, "name": "KeePassXC",              "wingetId": "KeePassXCTeam.KeePassXC",           "category": "Security",      "description": "Offline password manager backed by a local database file.", "license": "GPL-3.0",   "homepage": "https://keepassxc.org/",             "recommended": false, "openSource": true },
+    { "id": 32, "name": "VeraCrypt",              "wingetId": "IDRIX.VeraCrypt",                   "category": "Security",      "description": "On-the-fly disk and volume encryption.",                  "license": "Apache-2.0",  "homepage": "https://www.veracrypt.fr/",          "recommended": false, "openSource": true },
+    { "id": 33, "name": "Malwarebytes",           "wingetId": "Malwarebytes.Malwarebytes",         "category": "Security",      "description": "On-demand malware scanner and remover.",                  "license": "Proprietary", "homepage": "https://www.malwarebytes.com/",      "recommended": false, "openSource": false },
 
-  { "id": 17, "name": "GIMP", "wingetId": "GIMP.GIMP", "category": "Graphics", "recommended": true, "openSource": true },
-  { "id": 18, "name": "Krita", "wingetId": "KDE.Krita", "category": "Graphics", "recommended": false, "openSource": true },
-  { "id": 19, "name": "Inkscape", "wingetId": "Inkscape.Inkscape", "category": "Graphics", "recommended": false, "openSource": true },
-  { "id": 20, "name": "Blender", "wingetId": "BlenderFoundation.Blender", "category": "Graphics", "recommended": false, "openSource": true },
-  { "id": 21, "name": "Darktable", "wingetId": "darktable.darktable", "category": "Graphics", "recommended": false, "openSource": true },
+    { "id": 40, "name": "VLC media player",       "wingetId": "VideoLAN.VLC",                      "category": "Media",         "description": "Plays essentially any audio or video file, no codec packs.", "license": "GPL-2.0",  "homepage": "https://www.videolan.org/vlc/",      "recommended": true,  "openSource": true },
+    { "id": 41, "name": "Kodi",                   "wingetId": "XBMCFoundation.Kodi",               "category": "Media",         "description": "Full-screen media centre for a TV or living-room PC.",    "license": "GPL-2.0",     "homepage": "https://kodi.tv/",                   "recommended": false, "openSource": true },
+    { "id": 42, "name": "Spotify",                "wingetId": "Spotify.Spotify",                   "category": "Media",         "description": "Music streaming client. Requires a Spotify account.",     "license": "Proprietary", "homepage": "https://www.spotify.com/",           "recommended": false, "openSource": false },
+    { "id": 43, "name": "foobar2000",             "wingetId": "PeterPawlowski.foobar2000",         "category": "Media",         "description": "Low-overhead audio player with deep format support.",     "license": "Proprietary", "homepage": "https://www.foobar2000.org/",        "recommended": false, "openSource": false },
 
-  { "id": 22, "name": "Kdenlive", "wingetId": "KDE.Kdenlive", "category": "Video", "recommended": false, "openSource": true },
-  { "id": 23, "name": "Shotcut", "wingetId": "Meltytech.Shotcut", "category": "Video", "recommended": false, "openSource": true },
-  { "id": 24, "name": "OBS Studio", "wingetId": "OBSProject.OBSStudio", "category": "Video", "recommended": false, "openSource": true },
-  { "id": 25, "name": "HandBrake", "wingetId": "HandBrake.HandBrake", "category": "Video", "recommended": false, "openSource": true },
+    { "id": 50, "name": "GIMP",                   "wingetId": "GIMP.GIMP",                         "category": "Graphics",      "description": "Raster image editor for photo retouching and composition.", "license": "GPL-3.0",   "homepage": "https://www.gimp.org/",              "recommended": true,  "openSource": true },
+    { "id": 51, "name": "Krita",                  "wingetId": "KDE.Krita",                         "category": "Graphics",      "description": "Digital painting and illustration, built for drawing tablets.", "license": "GPL-3.0", "homepage": "https://krita.org/",                 "recommended": false, "openSource": true },
+    { "id": 52, "name": "Inkscape",               "wingetId": "Inkscape.Inkscape",                 "category": "Graphics",      "description": "Vector graphics editor working natively in SVG.",         "license": "GPL-3.0",     "homepage": "https://inkscape.org/",              "recommended": false, "openSource": true },
+    { "id": 53, "name": "Blender",                "wingetId": "BlenderFoundation.Blender",         "category": "Graphics",      "description": "3D modelling, animation, sculpting and rendering suite.", "license": "GPL-3.0",     "homepage": "https://www.blender.org/",           "recommended": false, "openSource": true },
+    { "id": 54, "name": "darktable",              "wingetId": "darktable.darktable",               "category": "Graphics",      "description": "Non-destructive RAW photo workflow and developer.",       "license": "GPL-3.0",     "homepage": "https://www.darktable.org/",         "recommended": false, "openSource": true },
+    { "id": 55, "name": "ImageGlass",             "wingetId": "DuongDieuPhap.ImageGlass",          "category": "Graphics",      "description": "Fast image viewer, a direct replacement for Photos.",     "license": "GPL-3.0",     "homepage": "https://imageglass.org/",            "recommended": true,  "openSource": true },
 
-  { "id": 26, "name": "LibreOffice", "wingetId": "TheDocumentFoundation.LibreOffice", "category": "Office", "recommended": true, "openSource": true },
-  { "id": 27, "name": "OnlyOffice Desktop Editors", "wingetId": "ONLYOFFICE.DesktopEditors", "category": "Office", "recommended": false, "openSource": true },
-  { "id": 28, "name": "Okular", "wingetId": "KDE.Okular", "category": "Office", "recommended": true, "openSource": true },
-  { "id": 29, "name": "SumatraPDF", "wingetId": "SumatraPDF.SumatraPDF", "category": "Office", "recommended": false, "openSource": true },
+    { "id": 60, "name": "Kdenlive",               "wingetId": "KDE.Kdenlive",                      "category": "Video",         "description": "Multi-track non-linear video editor.",                    "license": "GPL-3.0",     "homepage": "https://kdenlive.org/",              "recommended": false, "openSource": true },
+    { "id": 61, "name": "Shotcut",                "wingetId": "Meltytech.Shotcut",                 "category": "Video",         "description": "Straightforward video editor with wide format support.",  "license": "GPL-3.0",     "homepage": "https://shotcut.org/",               "recommended": false, "openSource": true },
+    { "id": 62, "name": "OBS Studio",             "wingetId": "OBSProject.OBSStudio",              "category": "Video",         "description": "Screen recording and live streaming.",                    "license": "GPL-2.0",     "homepage": "https://obsproject.com/",            "recommended": true,  "openSource": true },
+    { "id": 63, "name": "HandBrake",              "wingetId": "HandBrake.HandBrake",               "category": "Video",         "description": "Video transcoder for shrinking and converting files.",    "license": "GPL-2.0",     "homepage": "https://handbrake.fr/",              "recommended": false, "openSource": true },
 
-  { "id": 30, "name": "VSCodium", "wingetId": "VSCodium.VSCodium", "category": "Development", "recommended": false, "openSource": true },
-  { "id": 31, "name": "Git", "wingetId": "Git.Git", "category": "Development", "recommended": false, "openSource": true },
-  { "id": 32, "name": "GitHub Desktop", "wingetId": "GitHub.GitHubDesktop", "category": "Development", "recommended": false, "openSource": true },
-  { "id": 33, "name": "Python 3", "wingetId": "Python.Python.3", "category": "Development", "recommended": false, "openSource": true },
-  { "id": 34, "name": "Node.js (LTS)", "wingetId": "OpenJS.NodeJS", "category": "Development", "recommended": false, "openSource": true },
-  { "id": 35, "name": "Temurin JDK 17", "wingetId": "EclipseAdoptium.Temurin.17.JDK", "category": "Development", "recommended": false, "openSource": true },
+    { "id": 70, "name": "LibreOffice",            "wingetId": "TheDocumentFoundation.LibreOffice", "category": "Office",        "description": "Full office suite: documents, spreadsheets, presentations.", "license": "MPL-2.0",  "homepage": "https://www.libreoffice.org/",       "recommended": true,  "openSource": true },
+    { "id": 71, "name": "ONLYOFFICE Desktop",     "wingetId": "ONLYOFFICE.DesktopEditors",         "category": "Office",        "description": "Office suite with close Microsoft Office file fidelity.", "license": "AGPL-3.0",    "homepage": "https://www.onlyoffice.com/",        "recommended": false, "openSource": true },
+    { "id": 72, "name": "SumatraPDF",             "wingetId": "SumatraPDF.SumatraPDF",             "category": "Office",        "description": "Very fast, minimal PDF, ePub and comic reader.",          "license": "GPL-3.0",     "homepage": "https://www.sumatrapdfreader.org/",  "recommended": true,  "openSource": true },
+    { "id": 73, "name": "Okular",                 "wingetId": "KDE.Okular",                        "category": "Office",        "description": "Document viewer with annotation and form support.",       "license": "GPL-2.0",     "homepage": "https://okular.kde.org/",            "recommended": false, "openSource": true },
+    { "id": 74, "name": "Joplin",                 "wingetId": "Joplin.Joplin",                     "category": "Office",        "description": "Markdown note-taking with optional encrypted sync.",      "license": "AGPL-3.0",    "homepage": "https://joplinapp.org/",             "recommended": false, "openSource": true },
+    { "id": 75, "name": "Obsidian",               "wingetId": "Obsidian.Obsidian",                 "category": "Office",        "description": "Linked markdown notes over a local folder of files.",     "license": "Proprietary", "homepage": "https://obsidian.md/",               "recommended": false, "openSource": false },
+    { "id": 76, "name": "calibre",                "wingetId": "calibre.calibre",                   "category": "Office",        "description": "E-book library manager and format converter.",            "license": "GPL-3.0",     "homepage": "https://calibre-ebook.com/",         "recommended": false, "openSource": true },
+    { "id": 77, "name": "GnuCash",                "wingetId": "GnuCash.GnuCash",                   "category": "Office",        "description": "Double-entry personal and small-business accounting.",    "license": "GPL-3.0",     "homepage": "https://www.gnucash.org/",           "recommended": false, "openSource": true },
 
-  { "id": 36, "name": "MSYS2 (C/C++ toolchain)", "wingetId": "MSYS2.MSYS2", "category": "Development", "recommended": false, "openSource": true },
-  { "id": 37, "name": "LLVM / Clang", "wingetId": "LLVM.LLVM", "category": "Development", "recommended": false, "openSource": true },
-  { "id": 38, "name": "CMake", "wingetId": "Kitware.CMake", "category": "Development", "recommended": false, "openSource": true },
-  { "id": 39, "name": "Docker Desktop", "wingetId": "Docker.DockerDesktop", "category": "Development", "recommended": false, "openSource": true },
-  { "id": 40, "name": "Postman", "wingetId": "Postman.Postman", "category": "Development", "recommended": false, "openSource": false },
+    { "id": 80, "name": "VSCodium",               "wingetId": "VSCodium.VSCodium",                 "category": "Development",   "description": "Visual Studio Code builds without Microsoft telemetry.",  "license": "MIT",         "homepage": "https://vscodium.com/",              "recommended": true,  "openSource": true },
+    { "id": 81, "name": "Visual Studio Code",     "wingetId": "Microsoft.VisualStudioCode",        "category": "Development",   "description": "Microsoft's build of VS Code, with the Marketplace.",     "license": "Proprietary", "homepage": "https://code.visualstudio.com/",     "recommended": false, "openSource": false },
+    { "id": 82, "name": "Git",                    "wingetId": "Git.Git",                           "category": "Development",   "description": "Distributed version control, plus Git Bash.",             "license": "GPL-2.0",     "homepage": "https://git-scm.com/",               "recommended": true,  "openSource": true },
+    { "id": 83, "name": "GitHub Desktop",         "wingetId": "GitHub.GitHubDesktop",              "category": "Development",   "description": "Graphical Git client for GitHub repositories.",           "license": "MIT",         "homepage": "https://desktop.github.com/",        "recommended": false, "openSource": true },
+    { "id": 84, "name": "Python 3.12",            "wingetId": "Python.Python.3.12",                "category": "Development",   "description": "Python interpreter, pip and the standard library.",       "license": "PSF-2.0",     "homepage": "https://www.python.org/",            "recommended": false, "openSource": true },
+    { "id": 85, "name": "Node.js LTS",            "wingetId": "OpenJS.NodeJS.LTS",                 "category": "Development",   "description": "JavaScript runtime and npm, long-term support release.",  "license": "MIT",         "homepage": "https://nodejs.org/",                "recommended": false, "openSource": true },
+    { "id": 86, "name": "Temurin JDK 21",         "wingetId": "EclipseAdoptium.Temurin.21.JDK",    "category": "Development",   "description": "Eclipse Temurin build of OpenJDK 21 (LTS).",              "license": "GPL-2.0",     "homepage": "https://adoptium.net/",              "recommended": false, "openSource": true },
+    { "id": 87, "name": "MSYS2",                  "wingetId": "MSYS2.MSYS2",                       "category": "Development",   "description": "Unix-style shell and GCC toolchain for Windows.",         "license": "BSD-3-Clause","homepage": "https://www.msys2.org/",             "recommended": false, "openSource": true },
+    { "id": 88, "name": "LLVM / Clang",           "wingetId": "LLVM.LLVM",                         "category": "Development",   "description": "Clang compiler and the LLVM toolchain.",                  "license": "Apache-2.0",  "homepage": "https://llvm.org/",                  "recommended": false, "openSource": true },
+    { "id": 89, "name": "CMake",                  "wingetId": "Kitware.CMake",                     "category": "Development",   "description": "Cross-platform build system generator.",                  "license": "BSD-3-Clause","homepage": "https://cmake.org/",                 "recommended": false, "openSource": true },
+    { "id": 90, "name": "Docker Desktop",         "wingetId": "Docker.DockerDesktop",              "category": "Development",   "description": "Containers on Windows. Free for personal use only.",      "license": "Proprietary", "homepage": "https://www.docker.com/",            "recommended": false, "openSource": false },
+    { "id": 91, "name": "Postman",                "wingetId": "Postman.Postman",                   "category": "Development",   "description": "API client for building and testing HTTP requests.",      "license": "Proprietary", "homepage": "https://www.postman.com/",           "recommended": false, "openSource": false },
+    { "id": 92, "name": "DB Browser for SQLite",  "wingetId": "DBBrowserForSQLite.DBBrowserForSQLite", "category": "Development", "description": "Visual editor for SQLite database files.",             "license": "MPL-2.0",     "homepage": "https://sqlitebrowser.org/",         "recommended": false, "openSource": true },
 
-  { "id": 41, "name": "Wireshark", "wingetId": "WiresharkFoundation.Wireshark", "category": "Network", "recommended": false, "openSource": true },
-  { "id": 42, "name": "FileZilla", "wingetId": "FileZilla.FileZilla", "category": "Network", "recommended": false, "openSource": true },
+    { "id": 100, "name": "Thunderbird",           "wingetId": "Mozilla.Thunderbird",               "category": "Communication", "description": "Desktop email, calendar and contacts client.",            "license": "MPL-2.0",     "homepage": "https://www.thunderbird.net/",       "recommended": false, "openSource": true },
+    { "id": 101, "name": "Signal Desktop",        "wingetId": "OpenWhisperSystems.Signal",         "category": "Communication", "description": "End-to-end encrypted messaging, paired to your phone.",   "license": "AGPL-3.0",    "homepage": "https://signal.org/",                "recommended": false, "openSource": true },
+    { "id": 102, "name": "Telegram Desktop",      "wingetId": "Telegram.TelegramDesktop",          "category": "Communication", "description": "Telegram client for Windows.",                            "license": "GPL-3.0",     "homepage": "https://desktop.telegram.org/",      "recommended": false, "openSource": true },
+    { "id": 103, "name": "Discord",               "wingetId": "Discord.Discord",                   "category": "Communication", "description": "Voice, video and text chat for communities.",             "license": "Proprietary", "homepage": "https://discord.com/",               "recommended": false, "openSource": false },
+    { "id": 104, "name": "Zoom",                  "wingetId": "Zoom.Zoom",                         "category": "Communication", "description": "Video meetings client.",                                  "license": "Proprietary", "homepage": "https://zoom.us/",                   "recommended": false, "openSource": false },
 
-  { "id": 43, "name": "Thunderbird", "wingetId": "Mozilla.Thunderbird", "category": "Communication", "recommended": false, "openSource": true },
-  { "id": 44, "name": "Signal Desktop", "wingetId": "OpenWhisperSystems.Signal", "category": "Communication", "recommended": false, "openSource": true },
-
-  { "id": 45, "name": "Audacity", "wingetId": "Audacity.Audacity", "category": "Audio", "recommended": false, "openSource": true },
-  { "id": 46, "name": "LMMS", "wingetId": "LMMS.LMMS", "category": "Audio", "recommended": false, "openSource": true },
-
-  { "id": 47, "name": "GnuCash", "wingetId": "GnuCash.GnuCash", "category": "Finance", "recommended": false, "openSource": true },
-  { "id": 48, "name": "Joplin", "wingetId": "Joplin.Joplin", "category": "Notes", "recommended": false, "openSource": true },
-  { "id": 49, "name": "Calibre", "wingetId": "calibre.calibre", "category": "Books", "recommended": false, "openSource": true },
-  { "id": 50, "name": "OBS ShaderFilter", "wingetId": "Exeldro.obs-shaderfilter", "category": "Video", "recommended": false, "openSource": true }
-]
+    { "id": 110, "name": "Audacity",              "wingetId": "Audacity.Audacity",                 "category": "Audio",         "description": "Multi-track audio recorder and editor.",                  "license": "GPL-3.0",     "homepage": "https://www.audacityteam.org/",      "recommended": false, "openSource": true },
+    { "id": 111, "name": "LMMS",                  "wingetId": "LMMS.LMMS",                         "category": "Audio",         "description": "Music production suite with sequencer and synths.",       "license": "GPL-2.0",     "homepage": "https://lmms.io/",                   "recommended": false, "openSource": true },
+    { "id": 112, "name": "EqualizerAPO",          "wingetId": "EqualizerAPO.EqualizerAPO",         "category": "Audio",         "description": "System-wide parametric audio equaliser.",                 "license": "LGPL-3.0",    "homepage": "https://equalizerapo.com/",          "recommended": false, "openSource": true }
+  ]
+}

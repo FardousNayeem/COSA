@@ -13,8 +13,16 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+
+      # Never ship a build that does not pass its own tests.
+      - name: Run test suite
+        shell: pwsh
+        run: pwsh -NoProfile -File tools/Test-Cosa.ps1
+
+      - name: Verify catalog
+        shell: pwsh
+        run: pwsh -NoProfile -File tools/Verify-Catalog.ps1
 
       - name: Build launcher EXE
         shell: powershell
@@ -27,13 +35,22 @@ jobs:
         run: |
           $out = "dist\COSA"
           New-Item -ItemType Directory -Force -Path $out | Out-Null
+          New-Item -ItemType Directory -Force -Path "$out\lib" | Out-Null
           New-Item -ItemType Directory -Force -Path "$out\catalog" | Out-Null
-          New-Item -ItemType Directory -Force -Path "$out\data" | Out-Null
-          New-Item -ItemType Directory -Force -Path "$out\logs" | Out-Null
+          New-Item -ItemType Directory -Force -Path "$out\tools" | Out-Null
 
-          Copy-Item ".\COSA.exe" "$out\COSA.exe" -Force
-          Copy-Item ".\cosa.ps1" "$out\cosa.ps1" -Force
-          Copy-Item ".\catalog\apps.json" "$out\catalog\apps.json" -Force
+          Copy-Item ".\COSA.exe"            "$out\COSA.exe" -Force
+          Copy-Item ".\cosa.ps1"            "$out\cosa.ps1" -Force
+          Copy-Item ".\lib\*.ps1"           "$out\lib\"     -Force
+          Copy-Item ".\catalog\apps.json"   "$out\catalog\apps.json" -Force
+          Copy-Item ".\tools\Verify-Catalog.ps1" "$out\tools\" -Force
+          Copy-Item ".\README.md"           "$out\README.md" -Force
+          Copy-Item ".\LICENSE"             "$out\LICENSE"   -Force
+
+          # data\ and logs\ are created at runtime; shipping them empty is noise.
+          $libCount = (Get-ChildItem "$out\lib" -Filter *.ps1).Count
+          if ($libCount -lt 6) { throw "Expected 6 lib modules, packaged $libCount." }
+          Get-ChildItem -Recurse $out | Select-Object FullName, Length
 
       - name: Create zip
         shell: powershell
