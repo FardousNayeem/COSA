@@ -24,6 +24,23 @@ what it installed, and can update or remove them later.
   / search  tab category  f foss only  a all  n none  r refresh  q quit
 ```
 
+## Screenshots
+
+<img src="docs/screenshots/app-list.webp" alt="The full catalog with category, licence and install status" width="100%">
+
+*The full catalog with category, licence and install status*
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/selection.webp" alt="Apps ticked for install" width="100%"><br>Apps ticked for install</td>
+    <td width="50%"><img src="docs/screenshots/bundles.webp" alt="Bundle picker" width="100%"><br>Bundle picker</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/search.webp" alt="Search filtering the list as you type" width="100%"><br>Search filtering the list as you type</td>
+    <td width="50%"></td>
+  </tr>
+</table>
+
 ## Install
 
 Download `COSA.zip` from [Releases](../../releases), extract the **whole
